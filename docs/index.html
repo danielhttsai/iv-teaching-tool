@@ -1761,7 +1761,7 @@ logit outcome c.exposed##c.period x1 x2, or</code></pre>
           類比 DiD 與 RDD，<b>或許</b>能想像把趨勢中的趨勢概似配上一個彈性結果模型與一條正交（去偏）分數，讓某一塊設定錯了也不會拖垮估計。但就這些論文而言，這個設計是否存在有效的正交分數，仍是未解的問題。</p></div>
       <div class="card"><h3 data-en="③ Heterogeneity &amp; sensitivity（推測 / speculative）">③ 異質性與敏感度（推測）</h3>
         <p data-en="Causal forests might probe whether the effect varies across subgroups; and an E-value-style sensitivity analysis could quantify how strong an exposure-synchronised secular confounder (the A4 threat) would need to be to explain away the result. Both are generic tools, not validated for this design.">
-          因果森林<b>或許</b>能探討效果是否隨次群體而異；E-value 式的敏感度分析<b>或許</b>能量化：一個與暴露同步的時代混淆（A4 的威脅）要多強，才能把結果解釋掉。兩者都是通用工具，未針對此設計驗證。</p></div>
+          因果森林<b>或許</b>能探討效果是否隨次群而異；E-value 式的敏感度分析<b>或許</b>能量化：一個與暴露同步的時代混淆（A4 的威脅）要多強，才能把結果解釋掉。兩者都是通用工具，未針對此設計驗證。</p></div>
     </div>
 
   </section>
@@ -3455,7 +3455,7 @@ clogit case exposed comorbidity, group(match_id) or</code></pre>
       </div>
     </details>
     <p class="lead" data-en="When the exposure effect appears only in a subgroup (an exposure × covariate <b>interaction</b>) and a covariate acts non-linearly, a main-effects conditional logistic model flattens the structure. A <b>random forest adapted to matched case-control</b> (Matched Forest / CLogitForest) captures it — higher held-out AUC, and its importances surface the effect modifier.">
-      當暴露效應只在某亞群出現（暴露 × 共變項的<b>交互作用</b>）、且某共變項
+      當暴露效應只在某次群出現（暴露 × 共變項的<b>交互作用</b>）、且某共變項
       以非線性方式作用時，只放主效應的條件 logistic 會抹平這個結構。<b>為配對病例對照量身的隨機森林</b>（Matched Forest／
       CLogitForest）能抓到它，留出集 AUC 較高，變數重要度也標出效果修飾子。
     </p>
@@ -3609,7 +3609,7 @@ run;
     <details class="ext-card"><summary data-en="② Event-dependent observation / SCRI <span class='ext-tag'>— censoring, death &amp; changing background</span>">② 事件相依觀察期／SCRI <span class="ext-tag">：設限、死亡與變動的背景</span></summary>
       <div class="ext-body">
         <h5 data-en="When &amp; the judgement">何時用／判斷</h5>
-        <p data-en="<b>Event-dependent observation.</b> The event shortens follow-up (it raises mortality, or the outcome <i>is</i> death). Standard SCCS is biased; weight the likelihood by the event-to-end interval and fit iteratively (Farrington et al. 2011). A censoring 'fix' can flip results (antipsychotics &amp; stroke moved a subgroup from 1.31 to 1.05). For changing background prevalence you can divide the positive-test RR by the negative-test RR over the same window (a negative-control-style correction: attendance &amp; COVID-19)."><b>事件相依觀察期。</b>事件截短了追蹤（升高死亡率，或結果<i>就是</i>死亡）。標準 SCCS 會偏；用「事件→結束」間隔對概似加權、迭代擬合（Farrington 等 2011）。設限校正可能翻盤（抗精神病藥與中風讓某亞群從 1.31 變 1.05）。背景盛行率在變時，可把陽性檢驗的 RR 除以同窗陰性檢驗的 RR（陰性對照式校正：活動出席與 COVID-19）。</p>
+        <p data-en="<b>Event-dependent observation.</b> The event shortens follow-up (it raises mortality, or the outcome <i>is</i> death). Standard SCCS is biased; weight the likelihood by the event-to-end interval and fit iteratively (Farrington et al. 2011). A censoring 'fix' can flip results (antipsychotics &amp; stroke moved a subgroup from 1.31 to 1.05). For changing background prevalence you can divide the positive-test RR by the negative-test RR over the same window (a negative-control-style correction: attendance &amp; COVID-19)."><b>事件相依觀察期。</b>事件截短了追蹤（升高死亡率，或結果<i>就是</i>死亡）。標準 SCCS 會偏；用「事件→結束」間隔對概似加權、迭代擬合（Farrington 等 2011）。設限校正可能翻盤（抗精神病藥與中風讓某次群從 1.31 變 1.05）。背景盛行率在變時，可把陽性檢驗的 RR 除以同窗陰性檢驗的 RR（陰性對照式校正：活動出席與 COVID-19）。</p>
         <p data-en="<b>SCRI is a design choice, not a fix for the above.</b> The Self-Controlled Risk Interval (SCRI) is simply an SCCS in which <b>you pre-define both periods yourself</b>: a short <b>risk interval</b> after exposure and a <b>separately chosen control interval</b> (e.g. a defined window before exposure, or well after it), both relative to the dose. You do <b>not</b> have to treat the entire remaining study period as baseline. Because the control interval is short and placed near exposure, SCRI also sidesteps long-run background time-trends and much event-dependent observation, which is why it is common in vaccine-safety work (see <a href='https://www.sciencedirect.com/science/article/pii/S0264410X2400330X' target='_blank' rel='noopener'>Vaccine 2024</a>)."><b>SCRI 是一種設計選擇，不是上面問題的補救。</b>自身對照風險區間（SCRI）就是一種 SCCS，只是<b>兩段期間都由你自己事先定義</b>：暴露後的一段短<b>風險區間</b>，以及一段<b>另外選定的控制區間</b>（例如暴露前的一段定義好的窗、或暴露後很久的一段），兩者都相對於接種日。你<b>不必</b>把整個剩餘的研究期都當成基線。因為控制區間短、且擺在暴露附近，SCRI 也順帶避開了長期的背景時間趨勢與多數事件相依觀察的問題，這也是它在疫苗安全研究常見的原因（見 <a href='https://www.sciencedirect.com/science/article/pii/S0264410X2400330X' target='_blank' rel='noopener'>Vaccine 2024</a>）。</p>
         <h5 data-en="What the data looks like">資料長相</h5>
         <table class="mini">
@@ -3964,7 +3964,7 @@ xtpoisson ev risk, fe exposure(intlen) irr</code></pre>
 
   <!-- ===================== SCCS ⑤ 用 AI 強化 ===================== -->
   <section id="sccsml" class="panel">
-    <h1 data-en="Boost with AI: self-matched learning for heterogeneous risk">用 AI 強化：自身對照 × 機器學習，找出高風險亞群</h1>
+    <h1 data-en="Boost with AI: self-matched learning for heterogeneous risk">用 AI 強化：自身對照 × 機器學習，找出高風險次群</h1>
     <details class="term causalml">
       <summary data-en="Causal ML in one box: from the average effect (ATE) to individualised effects (CATE)">因果機器學習一次看懂：從平均效果（ATE）到個體化效果（CATE）</summary>
       <div class="tdef">
@@ -3975,7 +3975,7 @@ xtpoisson ev risk, fe exposure(intlen) irr</code></pre>
     </details>
     <p class="lead" data-en="Standard SCCS returns a single pooled IRR; but if the risk-window effect is <b>heterogeneous</b> (large only in some subgroup), the average hides it. Feeding each case's self-matched label (did the event fall in the risk window?) to a <b>random forest</b> (the spirit of Xu et al. 2022's self-matched learning) recovers <b>who</b> is high-risk — the start of a personalized decision rule.">
       標準 SCCS 只回一個平均 IRR；但若危險窗的風險其實<b>因人而異</b>
-      （只在某亞群很高），平均值就把它藏起來。把每個人的自身對照標籤（事件有沒有落在危險窗）交給<b>隨機森林</b>
+      （只在某次群很高），平均值就把它藏起來。把每個人的自身對照標籤（事件有沒有落在危險窗）交給<b>隨機森林</b>
       （Xu 等 2022 的 self-matched learning 精神），就能找出<b>誰</b>是高風險，個人化決策規則的起點。
     </p>
     <button id="runSccsSelf" class="btn primary" data-en="Run the real ML (first run loads the ML package, ~5–10s)">跑真正的 ML（首次需載入 ML 套件，約 5–10 秒）</button>
@@ -3989,8 +3989,8 @@ xtpoisson ev risk, fe exposure(intlen) irr</code></pre>
     <div class="cards">
       <div class="card"><h3 data-en="① The core SCCS is not an ML method">① 核心 SCCS 不是 ML 方法</h3>
         <p data-en="The standard SCCS is a conditional-Poisson model — no machine learning. The ML angle is recent and specific: self-matched learning for heterogeneous effects / decision rules (Xu et al. 2022), and high-dimensional regularized SCCS for vaccine-safety signal detection.">標準 SCCS 是條件 Poisson 模型，沒有機器學習。ML 角度是近期且特定的：針對效應異質性／決策規則的 self-matched learning（Xu 等 2022），以及疫苗安全訊號偵測的高維正則化 SCCS。</p></div>
-      <div class="card"><h3 data-en="② Heterogeneity ≠ a free subgroup hunt">② 異質性 ≠ 隨意挖亞群</h3>
-        <p data-en="ML-found subgroups must be pre-specified or validated (held-out / cross-fit), or you'll find noise. Report it as a discovery and confirm the subgroup IRR on fresh data before acting on it.">ML 找到的亞群要事先指定或交叉驗證，否則會挖到雜訊。報告這是探索，並在新資料上確認亞群 IRR 再據以行動。</p></div>
+      <div class="card"><h3 data-en="② Heterogeneity ≠ a free subgroup hunt">② 異質性 ≠ 隨意挖次群</h3>
+        <p data-en="ML-found subgroups must be pre-specified or validated (held-out / cross-fit), or you'll find noise. Report it as a discovery and confirm the subgroup IRR on fresh data before acting on it.">ML 找到的次群要事先指定，或用保留樣本／交叉擬合驗證，否則會挖到雜訊。報告這是探索，並在新資料上確認次群 IRR 再據以行動。</p></div>
       <div class="card"><h3 data-en="③ The SCCS assumptions still bind">③ SCCS 的假設仍然要顧</h3>
         <p data-en="Self-matched ML still inherits the SCCS assumptions (event doesn't change future exposure, transient exposure, time-varying factors split out). ML refines the question 'for whom?'; it doesn't relax the design assumptions.">自身對照的 ML 仍承襲 SCCS 的假設（事件不改變日後暴露、暴露短暫、時變因子切分）。ML 精修「對誰有效」，但不會放鬆設計假設。</p></div>
     </div>
