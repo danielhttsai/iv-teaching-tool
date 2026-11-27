@@ -4074,7 +4074,7 @@ const DB_SUMMARY = [
   { name: { zh: "健保串癌登", en: "NHI × Cancer Registry" }, kind: { zh: "理賠＋癌症登記", en: "Claims + cancer registry" }, cover: { zh: "全國新發癌症個案", en: "all incident cancers, nationwide" },
     vars: { zh: "健保給藥與診斷＋癌登的期別、組織型、診斷日、初次治療與存活", en: "NHI drugs & diagnoses + the registry's stage, histology, diagnosis date, first-line treatment and survival" }, link: { zh: "已與健保、死亡檔串接", en: "linked to NHI claims and the death file" }, follow: { zh: "長期", en: "long-term" },
     designs: "存活世代 · RDD · CCW · MED", eg: { zh: "用藥物X 後的癌症發生或存活", en: "cancer incidence or survival after drug X" } },
-  { name: { zh: "健保串成人健檢", en: "NHI × health-check" }, kind: { zh: "預防保健健檢＋理賠", en: "Health-screening + claims" }, cover: { zh: "參加成人健檢的成人", en: "adults who attended a health check" },
+  { name: { zh: "健保串成人健檢", en: "NHI × health-check" }, kind: { zh: "健檢＋理賠", en: "Health-screening + claims" }, cover: { zh: "參加成人健檢的成人", en: "adults who attended a health check" },
     vars: { zh: "健檢的檢驗值（血脂、血糖、BMI）與生活型態問卷＋串健保後的用藥與結果", en: "check-up labs (lipids, glucose, BMI) and a lifestyle questionnaire + NHI drugs and outcomes after linkage" }, link: { zh: "已與健保串接", en: "linked to NHI" }, follow: { zh: "中～長期", en: "medium to long" },
     designs: "MED · PS · ACNU · RDD", eg: { zh: "藥物X 經降 LDL／血糖影響結果的中介", en: "mediation of drug X via lowering LDL / glucose" } },
   { name: { zh: "長庚 CGRD", en: "Chang Gung CGRD" }, kind: { zh: "多院 EHR", en: "Multi-hospital EHR" }, cover: { zh: "~150萬（2011-）", en: "~1.5M (2011-)" },
