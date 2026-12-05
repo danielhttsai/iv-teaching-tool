@@ -2320,7 +2320,7 @@ newey outcome time post t_since, lag(1)
     <h2 class="merge-sas" data-en="Code (SAS · R · Stata): Prior Event Rate Ratio (PERR)">程式（SAS · R · Stata）：事前事件率比（PERR）</h2>
     <!-- code-src hidden by the citation audit: the code here is our own
          minimal runnable example, not the cited work's code.
-         原標註為「出處 — Tannen、Weiner 與 Xie（2009，BMJ）的 PERR 校正；以 Poisson 回歸搭配對數人時偏移量估計事件率比。」此處程式碼為依方法自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
+         原標註為「出處 — Tannen、Weiner 與 Xie（2009，BMJ）的 PERR 校正；以 Poisson 迴歸搭配對數人時偏移量估計事件率比。」此處程式碼為依方法自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
     <p class="src-links"><span data-en="Docs &amp; packages:">文件與套件：</span> <a href="https://doi.org/10.1136/bmj.b81" target="_blank" rel="noopener">Tannen et al. 2009 (BMJ)</a></p>
     <div class="sas-note" data-en="Complete, runnable on the downloadable <code>perr_sample.csv</code> (columns: pid, group, events_prior, pt_prior, events_post, pt_post).">這是可直接在可下載的 <code>perr_sample.csv</code> 上完整執行的程式（欄位：pid、group、events_prior、pt_prior、events_post、pt_post）。</div>
     <div data-lang="sas" class="card"><h3 data-en="SAS — proc genmod Poisson">SAS — proc genmod Poisson</h3>
@@ -5321,7 +5321,7 @@ gformula Y A1 L1 A0 L0, ///
     <h2 class="merge-sas" data-en="Code (SAS · R · Stata): Test-Negative Design">程式（SAS · R · Stata）：陰性檢驗設計</h2>
     <!-- code-src hidden by the citation audit: the code here is our own
          minimal runnable example, not the cited work's code.
-         原標註為「出處 — Jackson 與 Nelson（2013，Vaccine）的陰性檢驗設計；在受檢者中做羅吉斯回歸，疫苗效力 = 1 - 勝算比。」此處程式碼僅為限制於受檢者後的一般羅吉斯回歸，是依方法描述自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
+         原標註為「出處 — Jackson 與 Nelson（2013，Vaccine）的陰性檢驗設計；在受檢者中做邏輯斯迴歸，疫苗效力 = 1 - 勝算比。」此處程式碼僅為限制於受檢者後的一般邏輯斯迴歸，是依方法描述自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
     <p class="src-links"><span data-en="Docs &amp; packages:">文件與套件：</span> <a href="https://doi.org/10.1016/j.vaccine.2013.02.053" target="_blank" rel="noopener">Jackson &amp; Nelson 2013 (Vaccine)</a></p>
     <div class="sas-note" data-en="Complete, runnable on the downloadable <code>tnd_sample.csv</code> (columns: pid, vaccinated, tested, case, infected).">這是可直接在可下載的 <code>tnd_sample.csv</code> 上完整執行的程式（欄位：pid、vaccinated、tested、case、infected）。</div>
     <div data-lang="sas" class="card"><h3 data-en="SAS — proc logistic">SAS — proc logistic</h3>
@@ -6134,7 +6134,7 @@ list outcome rr e_point e_ci</code></pre>
     <h2 class="merge-sas" data-en="Code (SAS · R · Stata): External / Hybrid Control Analysis">程式（SAS · R · Stata）：外部／混合對照分析</h2>
     <!-- code-src hidden by the citation audit: the code here is our own
          minimal runnable example, not the cited work's code.
-         原標註為「出處 — 頻率學派合併估計使用 base R lm()／SAS PROC GLM／Stata regress；動態借用（power prior／commensurate prior）使用 R psborrow 套件；借用方法依據 Viele 等人 2014（Pharmaceutical Statistics） / Sources — frequentist pooled estimate via base R lm() / SAS PROC GLM / Stata regress; dynamic borrowing (power prior / commensurate prior) via the R psborrow package; borrowing methodology after Viele et al. 2014 (Pharmaceutical Statistics)」。此處程式碼為依外部／混合對照概念自行編寫的合併回歸最小範例，非該文獻提供的程式碼；psborrow 僅在註解中提及、未實際呼叫，其連結仍保留於「文件與套件」。 -->
+         原標註為「出處 — 頻率學派合併估計使用 base R lm()／SAS PROC GLM／Stata regress；動態借用（power prior／commensurate prior）使用 R psborrow 套件；借用方法依據 Viele 等人 2014（Pharmaceutical Statistics） / Sources — frequentist pooled estimate via base R lm() / SAS PROC GLM / Stata regress; dynamic borrowing (power prior / commensurate prior) via the R psborrow package; borrowing methodology after Viele et al. 2014 (Pharmaceutical Statistics)」。此處程式碼為依外部／混合對照概念自行編寫的合併迴歸最小範例，非該文獻提供的程式碼；psborrow 僅在註解中提及、未實際呼叫，其連結仍保留於「文件與套件」。 -->
     <p class="src-links"><span data-en="Docs &amp; packages:">文件與套件：</span> <a href="https://cran.r-project.org/package=psborrow" target="_blank" rel="noopener">psborrow (CRAN)</a></p>
     <div class="sas-note" data-en="Complete, runnable on the downloadable <code>extctrl_sample.csv</code> (columns: pid, treated, external, x, y).">這是可直接在可下載的 <code>extctrl_sample.csv</code> 上完整執行的程式（欄位：pid, treated, external, x, y）。</div>
     <div data-lang="sas" class="card"><h3 data-en="SAS — pooled covariate-adjusted model">SAS — 合併且校正共變項的模型</h3>
