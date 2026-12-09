@@ -2819,12 +2819,12 @@ margins arm, predict(pr)                      // average predicted hazard per ar
   <!-- ===================== CCTC ① 是什麼 ===================== -->
   <section id="cctclearn" class="panel">
     <div class="banner" data-en="⚠ The built-in data is <b>purely fictional, synthetic demo data</b>, not real data, for teaching only.">⚠ 本工具的內建資料為<b>純屬虛構的合成示範資料</b>，非真實資料，僅供教學展示。</div>
-    <h1 data-en="Case-crossover &amp; case-(case-)time-control: each person is their own control">病例交叉與病例-（病例-）時間對照：每個人當自己的對照</h1>
+    <h1 data-en="Case-crossover &amp; case-(case-)time-control: each person is their own control">病例交叉與病例-（病例-）時間-對照：每個人當自己的對照</h1>
     <p class="lead" data-en="For an <b>acute</b> event that a <b>transient</b> exposure might trigger, compare the same person's exposure in a <b>hazard window</b> (just before the event) vs an earlier <b>reference window</b> — a self-control that cancels everything stable about them (case-crossover, CCO). The catch: if the exposure's <b>prevalence rises over calendar time</b>, the recent window is more exposed for everyone, so CCO is inflated. A control group (or future-onset cases) that share the trend net it out — case-(case-)time-control (CCTC).">
       對一個可能由<b>短暫暴露</b>觸發的<b>急性</b>事件，比較同一個人在<b>危險窗</b>（事件前）vs 更早的<b>參考窗</b>的暴露，
       用自己當對照，把所有穩定的個人特質都消掉（病例交叉，CCO）。麻煩在於：如果暴露的<b>盛行率隨日曆時間上升</b>，
       近期那一窗本來就比較常暴露，CCO 會被高估。用同樣經歷趨勢的對照族群（或較晚發病的未來 case）把趨勢扣掉，
-      就是病例-（病例-）時間對照（CCTC）。
+      就是病例-（病例-）時間-對照（CCTC）。
     </p>
 
     <div class="card scene">
@@ -2847,9 +2847,9 @@ margins arm, predict(pr)                      // average predicted hazard per ar
         </p>
       </div>
       <div class="tdef">
-        <h4>病例-時間對照／病例-病例-時間對照 <span class="en">case-time-control / case-case-time-control (CCTC)</span></h4>
+        <h4>病例-時間-對照／病例-病例-時間-對照 <span class="en">case-time-control / case-case-time-control (CCTC)</span></h4>
         <p data-en="The fix is simple in spirit: measure how big the pure calendar trend is in a group where the drug can't be causing events, then divide that trend back out of the case-crossover answer so only the real effect is left. The original case-time-control (Suissa, 1995) borrows a separate group of non-cases as the trend yardstick. A neat variant, case-case-time-control, instead uses people who will get the event but only later — future cases — as the yardstick, because they ride the same calendar trend yet aren't (yet) reacting to it; this needs no separate control series and sidesteps endless arguments about &quot;did you pick the right controls?&quot; In numbers: if the raw case-crossover gives 6.1 but the controls' pure trend is 1.9, the corrected answer is about 6.1 ÷ 1.9 ≈ 3.2 — close to the true 3.0. As a formula it is just one odds ratio divided by another: <code>OR_CCTC = (b_case/c_case) ÷ (b_ctrl/c_ctrl)</code>.">
-          修法的精神很簡單：在一群「藥不可能造成事件」的人身上，量出日曆趨勢到底有多大，再把這個趨勢從病例交叉的答案裡除掉，剩下的就只有真正的效果。最早的病例-時間對照（Suissa，1995）借一群「非病例」當趨勢的量尺。一個漂亮的變形，病例-病例-時間對照，改用「以後才會發病的人」（未來病例）當量尺，因為他們同樣經歷那條日曆趨勢，但還沒對藥起反應；這樣就不必另外湊一條對照序列，也避開了「你對照到底選得對不對」這種沒完沒了的爭論。用數字看：如果原始病例交叉算出 6.1，但對照的純趨勢是 1.9，修正後的答案約為 6.1 ÷ 1.9 ≈ 3.2，很接近真值 3.0。寫成式子，就是一個勝算比除以另一個：<code>OR_CCTC = (b_case/c_case) ÷ (b_ctrl/c_ctrl)</code>。
+          修法的精神很簡單：在一群「藥不可能造成事件」的人身上，量出日曆趨勢到底有多大，再把這個趨勢從病例交叉的答案裡除掉，剩下的就只有真正的效果。最早的病例-時間-對照（Suissa，1995）借一群「非病例」當趨勢的量尺。一個漂亮的變形，病例-病例-時間-對照，改用「以後才會發病的人」（未來病例）當量尺，因為他們同樣經歷那條日曆趨勢，但還沒對藥起反應；這樣就不必另外湊一條對照序列，也避開了「你對照到底選得對不對」這種沒完沒了的爭論。用數字看：如果原始病例交叉算出 6.1，但對照的純趨勢是 1.9，修正後的答案約為 6.1 ÷ 1.9 ≈ 3.2，很接近真值 3.0。寫成式子，就是一個勝算比除以另一個：<code>OR_CCTC = (b_case/c_case) ÷ (b_ctrl/c_ctrl)</code>。
         </p>
       </div>
     </details>
@@ -2917,10 +2917,10 @@ margins arm, predict(pr)                      // average predicted hazard per ar
     </div>
   
     <hr class="merge-sep" />
-    <h2 class="merge-sas" data-en="Code (SAS · R · Stata): Case-time-control">程式（SAS · R · Stata）：病例-時間對照</h2>
+    <h2 class="merge-sas" data-en="Code (SAS · R · Stata): Case-time-control">程式（SAS · R · Stata）：病例-時間-對照</h2>
     <!-- code-src hidden by the citation audit: the code here is our own
          minimal runnable example, not the cited work's code.
-         原標註為「出處 — Suissa 1995（病例-時間對照，Epidemiology）；受試者內比較危害窗與參考窗，條件式邏輯斯迴歸，病例 OR 除以對照 OR。R survival::clogit、SAS PROC LOGISTIC STRATA、Stata clogit。」此處程式碼為依方法自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
+         原標註為「出處 — Suissa 1995（病例-時間-對照，Epidemiology）；受試者內比較危害窗與參考窗，條件式邏輯斯迴歸，病例 OR 除以對照 OR。R survival::clogit、SAS PROC LOGISTIC STRATA、Stata clogit。」此處程式碼為依方法自行編寫的最小可執行範例，非該文獻提供的程式碼。 -->
     <p class="src-links"><span data-en="Docs &amp; packages:">文件與套件：</span> <a href="https://doi.org/10.1097/00001648-199509000-00011" target="_blank" rel="noopener">Suissa 1995 (Epidemiology)</a></p>
     <div class="sas-note" data-en="Complete, runnable on the downloadable <code>cctc_sample.csv</code> (columns: pid, group, cal_time, x_hazard, x_ref).">這是可直接在可下載的 <code>cctc_sample.csv</code> 上完整執行的程式（欄位：pid、group、cal_time、x_hazard、x_ref）。</div>
     <div data-lang="sas" class="card"><h3 data-en="SAS — reshape + STRATA logistic">SAS — 轉置 + STRATA 邏輯斯</h3>
@@ -2985,7 +2985,7 @@ clogit y window if group==0, group(id) or</code></pre>
 
   <!-- ===================== CCTC ⑤ 進階 ===================== -->
   <section id="cctcml" class="panel">
-    <h1 data-en="Refinements: case-time-control vs case-case-time-control">進階：病例-時間對照 vs 病例-病例-時間對照</h1>
+    <h1 data-en="Refinements: case-time-control vs case-case-time-control">進階：病例-時間-對照 vs 病例-病例-時間-對照</h1>
     <details class="term causalml">
       <summary data-en="Causal ML in one box: from the average effect (ATE) to individualised effects (CATE)">因果機器學習一次看懂：從平均效果（ATE）到個體化效果（CATE）</summary>
       <div class="tdef">
@@ -2997,7 +2997,7 @@ clogit y window if group==0, group(id) or</code></pre>
     <p class="lead" data-en="Both remove the exposure-trend bias; they differ in <b>what plays the role of the trend reference</b>. Click to see them side by side on the same (strongly-trending) data, then read the notes on when each is preferred.">
       兩者都消掉暴露趨勢偏誤；差別在<b>用什麼當趨勢參考</b>。按下面在同一筆（趨勢強）資料上並排比較，再看下面的取捨說明。
     </p>
-    <button id="runCctcDemo" class="btn primary" data-en="Show CTC vs case-case-time-control">看 CTC vs 病例-病例-時間對照</button>
+    <button id="runCctcDemo" class="btn primary" data-en="Show CTC vs case-case-time-control">看 CTC vs 病例-病例-時間-對照</button>
     <div id="cctcDemoOut" class="hidden">
       <div id="cctcDemoChart" class="chart"></div>
       <p class="caption" id="cctcDemoReading"></p>
@@ -3005,9 +3005,9 @@ clogit y window if group==0, group(id) or</code></pre>
 
     <h2 data-en="Notes from the literature">文獻中的注意事項</h2>
     <div class="cards">
-      <div class="card"><h3 data-en="① Case-time-control (CTC) needs good controls">① 病例-時間對照（CTC）需要好的對照</h3>
+      <div class="card"><h3 data-en="① Case-time-control (CTC) needs good controls">① 病例-時間-對照（CTC）需要好的對照</h3>
         <p data-en="CTC uses a separate non-case control series to estimate the trend. If those controls don't share the cases' exposure trend — or are selected on the outcome — the correction is wrong. Choosing controls is the hard part.">CTC 用另一條非病例對照序列估趨勢。若這些對照沒和病例共享暴露趨勢、或被結果選擇，校正就錯。對照怎麼選是難點。</p></div>
-      <div class="card"><h3 data-en="② Case-case-time-control (CCTC) avoids that">② 病例-病例-時間對照（CCTC）避開這點</h3>
+      <div class="card"><h3 data-en="② Case-case-time-control (CCTC) avoids that">② 病例-病例-時間-對照（CCTC）避開這點</h3>
         <p data-en="CCTC uses <b>future-onset cases</b> as the trend reference, so it needs no separate control series and is robust to control-selection critiques (Wang &amp; Hennessy). It assumes the exposure trend is the same for current and future cases.">CCTC 用<b>較晚發病的未來病例</b>當趨勢參考，不需另一條對照序列，對「對照怎麼選」的批評較穩健（Wang &amp; Hennessy）。前提是暴露趨勢對當前與未來病例一樣。</p></div>
       <div class="card"><h3 data-en="③ Immeasurable-time bias still bites">③ 不可測時間偏誤仍要小心</h3>
         <p data-en="If exposure can't be measured just before the event (e.g. hospitalisation), the hazard window is distorted (Jeong 2023; Wong 2025). Self-controlled designs don't fix this — check that exposure is ascertained consistently in both windows.">若事件前暴露無法測得（如住院），危險窗會被扭曲（Jeong 2023；Wong 2025）。自身對照設計不修這個，要確認兩窗的暴露都被一致地測到。</p></div>
